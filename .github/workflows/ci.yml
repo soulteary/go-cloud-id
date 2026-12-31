@@ -65,7 +65,7 @@ jobs:
       # module root, so a single "." package covers everything; measured
       # coverage is ~96.9%, so the 90 total / 90 per-package gates leave headroom.
       - name: go test + coverage gate (GTR)
-        uses: soulteary/go-test-report-action@2760569379a1c95a195c602872ba00cd61495d89 # v1.1.3
+        uses: soulteary/go-test-report-action@a4b5a3903e0110916902813d86eb3c8ac6ba03d3 # v1.1.4
         with:
           packages: "."
           race: "true"
@@ -96,9 +96,9 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Run golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
-          version: "v2.15.0"
+          version: "v2.16.0"
           args: --timeout=5m
           only-new-issues: false
 
@@ -116,7 +116,7 @@ jobs:
           go-version-file: 'go.mod'
 
       - name: Install govulncheck
-        run: go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
 
       - name: Run security scan
         run: govulncheck ./...
@@ -143,7 +143,7 @@ jobs:
       # Regenerate .github/go-test-report.md, .github/coverage.svg, and
       # .github/go-test-report.json in-tree WITHOUT committing.
       - name: go test report (GTR, no write-back)
-        uses: soulteary/go-test-report-action@2760569379a1c95a195c602872ba00cd61495d89 # v1.1.3
+        uses: soulteary/go-test-report-action@a4b5a3903e0110916902813d86eb3c8ac6ba03d3 # v1.1.4
         with:
           packages: "."
           race: "true"
